@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Normatic — Recomendador de Tratamento Térmico (Protótipo)</title>
+  <link rel="stylesheet" href="norm.css">
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div>
+      <div class="user-info">
+        <img src="https://www.iconpacks.net/icons/2/free-user-icon-3296-thumb.png" alt="Foto do usuário" class="user-pic">
+        <h3 class="user-name">Nome Usuário</h3>
+        <p class="user-id">ID: 123</p>
+      </div>
+      <div class="divider"></div>
+      <div class="menu">
+        <a href="#dashboard">
+          <span class="menu-icon">📊</span>
+          <span class="menu-text">Dashboard</span>
+        </a>
+        <a href="#recomendacao">
+          <span class="menu-icon">🔥</span>
+          <span class="menu-text">Recomendação de tratamento térmico</span>
+        </a>
+        <a href="#contato">
+          <span class="menu-icon">📧</span>
+          <span class="menu-text">Contato</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="divider"></div>
+      <div class="bottom">
+        <p class="user-email">usuario@email.com</p>
+        <a href="#sair">Sair</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle Button -->
+  <div class="toggle-container">
+    <button class="toggle-btn" id="toggleBtn">☰</button>
+  </div>
+
+  <!-- WhatsApp Float -->
+  <div class="whatsapp-float">
+    <a href="https://wa.me/5541995544612" target="_blank" aria-label="WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white">
+        <path d="M20.52 3.48A11.84 11.84 0 0 0 12 0C5.37 0 .04 5.33 0 12c0 2.12.55 4.17 1.6 6.02L0 24l6.1-1.58a11.92 11.92 0 0 0 5.9 1.54c6.63 0 12-5.37 12-12 0-3.2-1.26-6.2-3.48-8.46ZM12 21.52a9.54 9.54 0 0 1-5.13-1.44l-.37-.22-3.63.95.97-3.52-.24-.38A9.5 9.5 0 1 1 21.52 12c0 5.27-4.25 9.52-9.52 9.52Zm5.22-7.68c-.29-.14-1.7-.83-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.73.93-.9 1.12-.17.19-.33.21-.62.07-.3-.14-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.6.14-.14.3-.33.45-.5.15-.17.2-.28.3-.47.1-.19.05-.35-.02-.5-.07-.14-.63-1.52-.87-2.09-.23-.55-.47-.48-.64-.49-.17 0-.36 0-.55 0-.19 0-.5.07-.76.35-.26.28-1 1-1 2.44s1.03 2.83 1.18 3.03c.15.19 2.04 3.1 4.94 4.34.69.3 1.22.48 1.64.62.69.23 1.32.2 1.81.12.55-.09 1.7-.69 1.94-1.35.24-.65.24-1.2.17-1.34-.07-.14-.26-.22-.55-.36Z" />
+      </svg>
+    </a>
+  </div>
+
+  <div class="app">
+    <header class="fade-in">
+      <div class="logo">
+        <div class="mark">N</div>
+        <div>
+          <h1>Normatic — Recomendador de Tratamento Térmico</h1>
+          <p>Protótipo frontend — inputs, recomendações, timeline e export</p>
+        </div>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="chip">São José dos Pinhais</div>
+        <button class="btn" id="printBtn">📄 Exportar / Imprimir</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SIDEBAR FORM -->
+      <aside>
+        <div class="panel fade-in">
+          <h3>Parâmetros da Peça</h3>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px">
+            <div>
+              <label>Material</label>
+              <select id="material">
+                <option value="1020">Aço 1020</option>
+                <option value="1045">Aço 1045</option>
+                <option value="4140">Aço 4140</option>
+                <option value="stainless">Aço Inoxidável (AISI 304)</option>
+                <option value="custom">Material personalizado</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Geometria / Massa aproximada (kg)</label>
+              <input id="mass" type="number" value="2" min="0.01" step="0.01" />
+            </div>
+
+            <div>
+              <label>Objetivo principal</label>
+              <select id="goal">
+                <option value="increase_hardness">Aumentar dureza</option>
+                <option value="relieve_stress">Aliviar tensões</option>
+                <option value="improve_toughness">Melhorar tenacidade</option>
+                <option value="surface_treatment">Tratamento de superfície (nitretação, cementação)</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <div class="col">
+                <label>Dureza alvo (HRC) — opcional</label>
+                <input id="targetHardness" type="number" min="10" max="68" placeholder="ex: 55" />
+              </div>
+              <div class="col">
+                <label>Prioridade</label>
+                <select id="priority">
+                  <option value="cost">Custo</option>
+                  <option value="lead_time">Prazo</option>
+                  <option value="performance">Desempenho</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px;">
+              <button class="btn" id="recommendBtn">Gerar Recomendação</button>
+              <button class="btn secondary" id="resetBtn">Limpar</button>
+            </div>
+
+            <p class="small" style="margin-top:8px">Protótipo: as recomendações são rule-based e servem apenas para demonstração. Back-end e bases de dados técnicas podem ser integrados caso avance o projeto.</p>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="panel fade-in">
+          <h4>Seleção de Fornos</h4>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+            <label class="small">Forno sugerido com base na carga</label>
+            <div class="chip" id="ovenChip">—</div>
+            <table style="margin-top:8px">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Capacidade</th>
+                  <th>Observação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Forno a Vácuo</td>
+                  <td>até 1000kg</td>
+                  <td>Contaminação mínima — ideal para peças críticas</td>
+                </tr>
+                <tr>
+                  <td>Forno a Gás</td>
+                  <td>varia</td>
+                  <td>Rápido e econômico</td>
+                </tr>
+                <tr>
+                  <td>Templamento por Indução</td>
+                  <td>peças pequenas</td>
+                  <td>Localizado — alta repetibilidade</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+
+      <!-- WORKSPACE -->
+      <section class="workspace">
+        <div class="card fade-in">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <h3>Resumo da Recomendação</h3>
+            <div class="small">Status: <strong id="status">Aguardando parâmetros</strong></div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+            <div style="min-width:260px;flex:1">
+              <h4 style="margin:6px 0">Ciclo recomendado</h4>
+              <div id="recommendation" style="color:var(--muted)">Nenhuma recomendação gerada ainda.</div>
+            </div>
+            <div style="flex:1;min-width:300px">
+              <h4 style="margin:6px 0">Indicadores rápidos</h4>
+              <div class="flex" style="gap:12px;flex-wrap:wrap">
+                <div class="card" style="flex:1;text-align:center;min-width:100px">
+                  <div style="font-size:22px;font-weight:700" id="estTime">—</div>
+                  <div class="small">Tempo estimado</div>
+                </div>
+                <div class="card" style="flex:1;text-align:center;min-width:100px">
+                  <div style="font-size:22px;font-weight:700" id="estCost">—</div>
+                  <div class="small">Custo relativo</div>
+                </div>
+                <div class="card" style="flex:1;text-align:center;min-width:100px">
+                  <div style="font-size:22px;font-weight:700" id="estQuality">—</div>
+                  <div class="small">Performance</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Linha do Tempo do Processo</h3>
+          <div class="timeline" id="timeline">
+            <div class="stage">
+              <div class="dot"></div>
+              <div>
+                <h4>Recebimento & Inspeção</h4>
+                <p>Verificação dimensional e de material.</p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="dot"></div>
+              <div>
+                <h4>Aquecimento</h4>
+                <p>Rampas e zonas conforme liga/material.</p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="dot"></div>
+              <div>
+                <h4>Manutenção/Soak</h4>
+                <p>Tempo a temperatura de acordo com massa.</p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="dot"></div>
+              <div>
+                <h4>Resfriamento/Templamento</h4>
+                <p>Método escolhido: óleo/ar/vácuo</p>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="dot"></div>
+              <div>
+                <h4>Revenido / Tratamento Final</h4>
+                <p>Alívio de tensões e ajuste de dureza.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Comparar 2 Ciclos</h3>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <div style="flex:1;min-width:250px">
+              <label>Config A (gerada)</label>
+              <textarea id="configA" rows="4" placeholder="Gerar uma recomendação para preencher"></textarea>
+            </div>
+            <div style="flex:1;min-width:250px">
+              <label>Config B (manual)</label>
+              <textarea id="configB" rows="4" placeholder="Cole um ciclo/manual para comparar"></textarea>
+            </div>
+            <div style="min-width:140px;display:flex;flex-direction:column;gap:8px">
+              <button class="btn" id="compareBtn">Comparar</button>
+              <button class="btn secondary" id="clearCompare">Limpar</button>
+            </div>
+          </div>
+          <div id="compareResult" style="margin-top:12px;color:var(--muted)"></div>
+        </div>
+
+        <div class="card fade-in">
+          <h3>Dados Técnicos & Observações</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sigla ISO</td>
+                <td>ISO 9001 / ISO 14001 (conforme site)</td>
+              </tr>
+              <tr>
+                <td>Local</td>
+                <td>São José dos Pinhais - PR</td>
+              </tr>
+              <tr>
+                <td>Forno a Vácuo</td>
+                <td>Capacidade 1000 kg (unidade exemplificativa)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>Protótipo visual criado para apresentação. Se avançar, posso desenvolver back-end, base de dados de ciclos, integração com ERP e geração automática com cadastros técnicos.</footer>
+  </div>
+
+  <script src="norm.js"></script>
+
+</body>
+
+</html>
